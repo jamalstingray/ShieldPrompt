@@ -12,9 +12,17 @@ All changes land through pull requests into `stage`. `stage` is promoted to
 can be merged.
 
 1. **Fork** the repo (or create a branch if you have write access).
-2. **Create a branch** off `stage`:
+2. **Create a branch** from the project's `stage`. Your fork may only have
+   `main`. In your clone, run `git remote -v` and check that `origin` points
+   to your fork. If `upstream` already points to this project, skip the
+   following command. If the remote is missing, add it with
    ```bash
-   git checkout -b feat/short-description origin/stage
+   git remote add upstream https://github.com/modelpath-dev/ShieldPrompt.git
+   ```
+   Fetch the current `stage` and start your branch from it.
+   ```bash
+   git fetch upstream stage
+   git switch -c feat/short-description upstream/stage
    ```
 3. **Install dev dependencies** in a virtualenv:
    ```bash
@@ -30,8 +38,9 @@ can be merged.
    pytest -q
    ```
 6. **Commit** with a clear message describing the *why*, not just the *what*.
-7. **Push** and **open a PR** against `stage`. Fill in the PR description with
-   what changed and how to verify it.
+7. **Push to your fork** with `git push -u origin feat/short-description`.
+   On GitHub, open a PR from that branch into **modelpath-dev/ShieldPrompt**
+   with **stage** as the base branch. Explain what changed and how to verify it.
 8. Wait for review. A maintainer must approve before the PR can be merged.
 
 ## Code guidelines
