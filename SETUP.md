@@ -147,22 +147,32 @@ masking), `retrace` (shortcut for unmasking).
 pii "My email is alice@example.com"                    # one-liner
 echo "Call +1-415-555-1234" | pii                      # from stdin
 pii --file notes.txt --in-place                        # file in place (+ sidecar vault)
-pii "text" --save-vault my_vault.json                  # explicit vault path
 pii "text" --entities EMAIL_ADDRESS CREDIT_CARD        # only these types
 pii "text" --no-ner                                    # regex-only, skip Presidio
 
 # --- unmasking ---
-retrace "Hi [EMAIL_ADDRESS_1]" --vault my_vault.json   # explicit vault
 retrace --file notes.txt --in-place                    # uses sidecar automatically
 
 # --- inspect what would be detected (no masking) ---
 shieldprompt inspect "Alice works at alice@acme.com"
 shieldprompt inspect --file notes.txt --json           # types and positions, not the values
 
-# --- dump a vault file for debugging ---
-shieldprompt map --vault my_vault.json
+# --- dump a sidecar vault for debugging ---
 shieldprompt map --file notes.txt --json
 ```
+
+To try an explicit vault without a spaCy model, run both commands in a new,
+private directory. The vault contains plaintext, so use a fresh path and
+keep it out of Git. Restore the email with the vault from the same run.
+
+```bash
+pii "Email alice@example.com" --no-ner --save-vault my_vault.json
+# Email [EMAIL_ADDRESS_1]
+retrace "Hi [EMAIL_ADDRESS_1]" --vault my_vault.json
+# Hi alice@example.com
+```
+
+To inspect this vault, run `shieldprompt map --vault my_vault.json`.
 
 Plain `shieldprompt inspect` can display the matched text; add `--json` when
 you need entity types and exact character offsets without including the values.
